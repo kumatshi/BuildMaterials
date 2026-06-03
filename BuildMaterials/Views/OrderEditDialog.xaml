@@ -1,0 +1,64 @@
+﻿<Window x:Class="BuildMaterials.Views.OrderEditDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Заказ — редактирование"
+        Height="520" Width="560"
+        WindowStartupLocation="CenterOwner">
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition/>
+                    <ColumnDefinition/>
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0" Margin="0,0,8,0">
+                    <TextBlock Text="Номер заказа"/>
+                    <TextBox x:Name="NumberInput"/>
+                    <TextBlock Text="Дата заказа"/>
+                    <DatePicker x:Name="OrderDatePicker"/>
+                    <TextBlock Text="Дата выдачи"/>
+                    <DatePicker x:Name="DeliveryDatePicker"/>
+                </StackPanel>
+                <StackPanel Grid.Column="1" Margin="8,0,0,0">
+                    <TextBlock Text="Пункт выдачи"/>
+                    <ComboBox x:Name="PickupCombo" DisplayMemberPath="FullAddress"/>
+                    <TextBlock Text="ФИО клиента"/>
+                    <TextBox x:Name="CustomerInput"/>
+                    <TextBlock Text="Код получения"/>
+                    <TextBox x:Name="CodeInput"/>
+                    <TextBlock Text="Статус"/>
+                    <TextBox x:Name="StatusInput"/>
+                </StackPanel>
+            </Grid>
+        </StackPanel>
+
+        <GroupBox Grid.Row="1" Header="Позиции заказа" Margin="0,12,0,12">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,8">
+                    <ComboBox x:Name="ProductCombo" Width="280" DisplayMemberPath="Title"/>
+                    <TextBox x:Name="QuantityInput" Width="50" Margin="8,0,0,0" Text="1"/>
+                    <Button Content="Добавить" Background="#DEB887" Foreground="White" Padding="16,6" Margin="4" Cursor="Hand" BorderThickness="0" Click="OnAddItemClick"/>
+                    <Button Content="Удалить позицию" Background="#F5DEB3" Foreground="Black" Padding="16,6" Margin="4" Cursor="Hand" BorderThickness="0" Click="OnRemoveItemClick"/>
+                </StackPanel>
+                <DataGrid x:Name="ItemsGrid" AutoGenerateColumns="False" IsReadOnly="True">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Артикул" Binding="{Binding ProductCode}" Width="80"/>
+                        <DataGridTextColumn Header="Товар" Binding="{Binding ProductTitle}" Width="*"/>
+                        <DataGridTextColumn Header="Кол-во" Binding="{Binding Quantity}" Width="60"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </DockPanel>
+        </GroupBox>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Content="Сохранить" Background="#DEB887" Foreground="White" Padding="16,6" Margin="4" Cursor="Hand" BorderThickness="0" Click="OnSaveClick"/>
+            <Button Content="Отмена" Background="#F5DEB3" Foreground="Black" Padding="16,6" Margin="4" Cursor="Hand" BorderThickness="0" IsCancel="True"/>
+        </StackPanel>
+    </Grid>
+</Window>

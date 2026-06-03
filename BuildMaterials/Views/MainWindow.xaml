@@ -1,0 +1,139 @@
+﻿<Window x:Class="BuildMaterials.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:views="clr-namespace:BuildMaterials.Views"
+        Title="ООО «СтройМатериалы» — Система управления"
+        Icon="/Resources/icon.png"
+        Height="750" Width="1200"
+        WindowStartupLocation="CenterScreen"
+        MinHeight="650" MinWidth="1000">
+
+    <WindowChrome.WindowChrome>
+        <WindowChrome CaptionHeight="35" ResizeBorderThickness="5" GlassFrameThickness="0"/>
+    </WindowChrome.WindowChrome>
+
+    <DockPanel>
+        <!-- Левая боковая панель -->
+        <Border DockPanel.Dock="Left" Width="250" Background="#DAA520">
+            <StackPanel>
+                <!-- Логотип -->
+
+                <Border Background="#C8961E" Height="148" Width="252">
+                    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                        <Image Source="/Resources/icon.png" Width="70" Height="89" Stretch="Uniform" Margin="0,0,0,5"/>
+                        <TextBlock Text="СтройМатериалы" FontSize="16" FontWeight="Bold" Foreground="White" Margin="0,5,0,0"/>
+                        <TextBlock Text="Профессиональный инструмент" FontSize="10" Foreground="#F5DEB3"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Меню навигации -->
+                <StackPanel Margin="0,20,0,0">
+                    <Border x:Name="ProductsNavBorder" Background="#C8961E" Margin="10,5" CornerRadius="8">
+                        <Button x:Name="ProductsNavBtn" Content="📦 Товары" Background="Transparent" 
+                                Foreground="White" BorderThickness="0" Height="50" FontSize="14"
+                                HorizontalAlignment="Stretch" Click="OnProductsNavClick"
+                                Cursor="Hand">
+                            <Button.Style>
+                                <Style TargetType="Button">
+                                    <Setter Property="Template">
+                                        <Setter.Value>
+                                            <ControlTemplate TargetType="Button">
+                                                <Border Background="{TemplateBinding Background}" CornerRadius="8">
+                                                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                </Border>
+                                            </ControlTemplate>
+                                        </Setter.Value>
+                                    </Setter>
+                                </Style>
+                            </Button.Style>
+                        </Button>
+                    </Border>
+
+                    <Border x:Name="OrdersNavBorder" Background="Transparent" Margin="10,5" CornerRadius="8">
+                        <Button x:Name="OrdersNavBtn" Content="📋 Заказы" Background="Transparent" 
+                                Foreground="White" BorderThickness="0" Height="50" FontSize="14"
+                                HorizontalAlignment="Stretch" Click="OnOrdersNavClick"
+                                Cursor="Hand">
+                            <Button.Style>
+                                <Style TargetType="Button">
+                                    <Setter Property="Template">
+                                        <Setter.Value>
+                                            <ControlTemplate TargetType="Button">
+                                                <Border Background="{TemplateBinding Background}" CornerRadius="8">
+                                                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                </Border>
+                                            </ControlTemplate>
+                                        </Setter.Value>
+                                    </Setter>
+                                </Style>
+                            </Button.Style>
+                        </Button>
+                    </Border>
+                </StackPanel>
+
+                <Line X1="20" Y1="0" X2="230" Y2="0" Stroke="#C8961E" StrokeThickness="1" Margin="0,20"/>
+
+                <!-- Кнопки администратора -->
+                <StackPanel x:Name="AdminMenu" Margin="10,10">
+                    <Button x:Name="ExportExcelBtn" Content="📎 Экспорт Excel" Background="#C8961E" 
+                            Foreground="White" BorderThickness="0" Height="40" Margin="0,5"
+                             Cursor="Hand" Click="OnExportExcelClick"
+                            Visibility="Collapsed"/>
+                    <Button x:Name="ImportExcelBtn" Content="📂 Импорт Excel" Background="#C8961E" 
+                            Foreground="White" BorderThickness="0" Height="40" Margin="0,5"
+                             Cursor="Hand" Click="OnImportExcelClick"
+                            Visibility="Collapsed"/>
+                </StackPanel>
+
+                <!-- Нижняя часть боковой панели -->
+                <StackPanel VerticalAlignment="Bottom" Margin="0,20,0,20">
+                    <Line X1="20" Y1="0" X2="230" Y2="0" Stroke="#C8961E" StrokeThickness="1"/>
+
+                    <Border Background="Transparent" Margin="10,10" CornerRadius="8">
+                        <Button Content="🚪 Выход" Background="#C8961E" Foreground="White" 
+                                BorderThickness="0" Height="45"  Cursor="Hand"
+                                Click="OnLogoutClick" FontSize="13" FontWeight="SemiBold"/>
+                    </Border>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <!-- Основная область -->
+        <Grid Background="#F8F9FA">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="50"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="30"/>
+            </Grid.RowDefinitions>
+
+            <!-- Верхняя панель -->
+            <Border Grid.Row="0" Background="White" BorderBrush="#E5E5E5" BorderThickness="0,0,0,1">
+                <Grid Margin="20,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <TextBlock x:Name="PageTitle" Text="Товары" FontSize="18" FontWeight="SemiBold" 
+                               VerticalAlignment="Center" Foreground="#333"/>
+
+                    <Border Grid.Column="1" Background="#F5F5F5" CornerRadius="20" Padding="15,5" VerticalAlignment="Center">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="👤" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                            <TextBlock x:Name="UserInfoText" FontSize="12" Foreground="#555" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </Border>
+
+            <!-- Контент -->
+            <ContentControl x:Name="MainContent" Grid.Row="1" Margin="20,20,20,10"/>
+
+            <!-- Статус бар -->
+            <Border Grid.Row="2" Background="White" BorderBrush="#E5E5E5" BorderThickness="0,1,0,0">
+                <TextBlock x:Name="StatusText" Text="Готов к работе" FontSize="11" Foreground="#888" 
+                           VerticalAlignment="Center" Margin="20,0"/>
+            </Border>
+        </Grid>
+    </DockPanel>
+</Window>
